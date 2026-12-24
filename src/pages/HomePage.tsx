@@ -57,7 +57,7 @@ export function HomePage() {
             <TwitchButton />
             <VgenButton />
           </div>
-          <MicrosoftStoreButton href={links.duclemsStore} label="Duclems" />
+          <MicrosoftStoreButton href={links.duclemsStore} />
         </div>
       </section>
     </>

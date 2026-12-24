@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var host = location.hostname
+        if (host === 'www.duclems.fr' || (host === 'duclems.fr' && location.protocol === 'http:')) {
+          location.replace('https://duclems.fr' + location.pathname + location.search + location.hash)
+        }
+      })()
+    </script>
+    <script>
+      (function () {
+        try {
+          var langs = ['en', 'fr', 'es', 'de']
+          var path = location.pathname.replace(/\/+$/, '') || '/'
+          var first = path.split('/')[1] || ''
+          var lang = langs.indexOf(first) !== -1 ? first : ''
+          if (!lang) {
+            var stored = localStorage.getItem('duclems-lang')
+            lang = langs.indexOf(stored) !== -1 ? stored : ''
+          }
+          if (!lang) {
+            var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
+            for (var i = 0; i < list.length; i++) {
+              var value = String(list[i] || '').toLowerCase()
+              if (value.indexOf('fr') === 0) { lang = 'fr'; break }
+              if (value.indexOf('es') === 0) { lang = 'es'; break }
+              if (value.indexOf('de') === 0) { lang = 'de'; break }
+              if (value.indexOf('en') === 0) { lang = 'en'; break }
+            }
+          }
+          lang = lang || 'en'
+          document.documentElement.lang = lang
+          var known = path === '/' || path === '/illustrations' || path.indexOf('/illustrations/') === 0 || path === '/development' || path === '/contact' || path === '/legal' || path === '/privacy' || path === '/cookies' || path === '/terms'
+          if (known) {
+            var dest = path === '/' ? '/' + lang + '/' : '/' + lang + path + '/'
+            location.replace(dest + location.search + location.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon.png" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="canonical" href="https://duclems.fr/en/" />
+    <link rel="alternate" hreflang="en" href="https://duclems.fr/en/" />
+    <link rel="alternate" hreflang="fr" href="https://duclems.fr/fr/" />
+    <link rel="alternate" hreflang="es" href="https://duclems.fr/es/" />
+    <link rel="alternate" hreflang="de" href="https://duclems.fr/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://duclems.fr/en/" />
+    <link rel="preload" href="%BASE_URL%fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/cormorant-garamond-500-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="msvalidate.01" content="D73ABBA5A340EA70FCE79855381CD04B" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Duclems - Art, Code & creation. Illustrations, Twitch tools and custom commissions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Duclems" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:url" content="https://duclems.fr/en/" />
+    <meta property="og:title" content="Duclems - Home" />
+    <meta property="og:description" content="Duclems - Art, Code & creation. Illustrations, Twitch tools and custom commissions." />
+    <meta property="og:image" content="https://duclems.fr/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Duclems" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Duclems - Home" />
+    <meta name="twitter:description" content="Duclems - Art, Code & creation. Illustrations, Twitch tools and custom commissions." />
+    <meta name="twitter:image" content="https://duclems.fr/og-image.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://duclems.fr/#website",
+            "url": "https://duclems.fr/",
+            "name": "Duclems",
+            "description": "Duclems - Art, Code & creation. Illustrations, Twitch tools and custom commissions.",
+            "inLanguage": ["en", "fr", "es", "de"],
+            "publisher": { "@id": "https://duclems.fr/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://duclems.fr/#person",
+            "name": "Duclems",
+            "url": "https://duclems.fr/",
+            "email": "duclems@gmail.com",
+            "image": "https://duclems.fr/og-image.jpg",
+            "jobTitle": "Illustrator and developer",
+            "sameAs": [
+              "https://www.twitch.tv/duclems",
+              "https://vgen.co/duclems"
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>Duclems - Home</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

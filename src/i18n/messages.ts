@@ -112,6 +112,7 @@ const en = {
   gallery: {
     sketch: 'Sketch',
     colored: 'Colored sketch',
+    chibi: 'Chibi',
     original: 'Original artwork',
     about: 'About this artwork',
     back: 'Back to illustrations',
@@ -246,6 +247,7 @@ const fr = {
   gallery: {
     sketch: 'Croquis',
     colored: 'Croquis coloré',
+    chibi: 'Chibi',
     original: 'Œuvre originale',
     about: 'À propos de cette œuvre',
     back: 'Retour aux illustrations',
@@ -372,6 +374,7 @@ const es = {
   gallery: {
     sketch: 'Boceto',
     colored: 'Boceto a color',
+    chibi: 'Chibi',
     original: 'Obra original',
     about: 'Sobre esta obra',
     back: 'Volver a ilustraciones',
@@ -498,6 +501,7 @@ const de = {
   gallery: {
     sketch: 'Skizze',
     colored: 'Farbige Skizze',
+    chibi: 'Chibi',
     original: 'Originalwerk',
     about: 'Über dieses Werk',
     back: 'Zurück zu den Illustrationen',

@@ -9,7 +9,7 @@ export function PageBanner() {
           className="page-banner-art"
           src={`${base}nav-bar.jpg`}
           width={1920}
-          height={200}
+          height={173}
           alt=""
           decoding="async"
         />

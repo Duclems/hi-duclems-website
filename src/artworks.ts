@@ -12,7 +12,9 @@ export type Artwork = {
   image: string
   width: number
   height: number
-  kind: 'sketch' | 'colored'
+  kind: 'sketch' | 'colored' | 'chibi'
+  twitch?: string
+  credit?: string
   copy: Record<Lang, ArtworkCopy>
 }
 
@@ -165,6 +167,156 @@ export const artworks: Artwork[] = [
       },
     },
   },
+  {
+    slug: 'chibi-scarf',
+    image: 'gallery/chibi-scarf.webp',
+    width: 533,
+    height: 300,
+    kind: 'chibi',
+    copy: {
+      en: {
+        title: 'Chibi with a yellow scarf',
+        summary: 'Chibi bust of a character with messy black hair, orange streaks, teal eyes and a high yellow scarf.',
+        description:
+          'I drew this chibi as a small bust portrait. The character has messy black hair with orange streaks, teal eyes and a yellow scarf pulled up to the chin, on my purple daisy background.',
+        alt: 'Chibi bust of a character with black and orange hair, teal eyes and a yellow scarf, on a purple floral background.',
+      },
+      fr: {
+        title: 'Chibi à l’écharpe jaune',
+        summary: 'Buste chibi d’un personnage aux cheveux noirs en bataille, mèches orange, yeux turquoise et grande écharpe jaune.',
+        description:
+          'J’ai dessiné ce chibi en buste. Le personnage a les cheveux noirs en bataille avec des mèches orange, des yeux turquoise et une écharpe jaune remontée jusqu’au menton, sur mon fond de marguerites violettes.',
+        alt: 'Buste chibi d’un personnage aux cheveux noirs et orange, yeux turquoise et écharpe jaune, sur fond floral violet.',
+      },
+      es: {
+        title: 'Chibi con bufanda amarilla',
+        summary: 'Busto chibi de un personaje con pelo negro revuelto, mechones naranja, ojos turquesa y una bufanda amarilla alta.',
+        description:
+          'Dibujé este chibi como un retrato de busto. El personaje tiene el pelo negro revuelto con mechones naranja, ojos turquesa y una bufanda amarilla subida hasta la barbilla, sobre mi fondo de margaritas violetas.',
+        alt: 'Busto chibi de un personaje con pelo negro y naranja, ojos turquesa y bufanda amarilla, sobre un fondo floral violeta.',
+      },
+      de: {
+        title: 'Chibi mit gelbem Schal',
+        summary: 'Chibi-Büste einer Figur mit zerzaustem schwarzem Haar, orangen Strähnen, türkisen Augen und hohem gelbem Schal.',
+        description:
+          'Ich habe dieses Chibi als kleines Büstenporträt gezeichnet. Die Figur hat zerzaustes schwarzes Haar mit orangen Strähnen, türkise Augen und einen gelben Schal bis zum Kinn, auf meinem violetten Gänseblümchen-Grund.',
+        alt: 'Chibi-Büste einer Figur mit schwarzem und orangem Haar, türkisen Augen und gelbem Schal auf violettem Blumengrund.',
+      },
+    },
+  },
+  {
+    slug: 'chibi-smile',
+    image: 'gallery/chibi-smile.webp',
+    width: 533,
+    height: 300,
+    kind: 'chibi',
+    copy: {
+      en: {
+        title: 'Smiling orange-haired chibi',
+        summary: 'Smiling chibi bust of a character with messy orange hair, golden-brown eyes and a dark jacket with an orange collar.',
+        description:
+          'This chibi shows a smiling character with messy orange hair, golden-brown eyes and a dark jacket with a thick orange collar. I kept the same purple daisy background as the other chibi portraits.',
+        alt: 'Smiling chibi bust of a character with orange hair, golden-brown eyes and a dark jacket, on a purple floral background.',
+      },
+      fr: {
+        title: 'Chibi souriant aux cheveux orange',
+        summary: 'Buste chibi souriant d’un personnage aux cheveux orange en bataille, yeux brun doré et veste sombre au col orange.',
+        description:
+          'Ce chibi montre un personnage souriant, aux cheveux orange en bataille, yeux brun doré et veste sombre au col orange épais. J’ai gardé le même fond de marguerites violettes que pour les autres portraits chibi.',
+        alt: 'Buste chibi souriant d’un personnage aux cheveux orange, yeux brun doré et veste sombre, sur fond floral violet.',
+      },
+      es: {
+        title: 'Chibi sonriente de pelo naranja',
+        summary: 'Busto chibi sonriente de un personaje con pelo naranja revuelto, ojos marrón dorado y chaqueta oscura con cuello naranja.',
+        description:
+          'Este chibi muestra un personaje sonriente con pelo naranja revuelto, ojos marrón dorado y una chaqueta oscura con un cuello naranja grueso. Mantuve el mismo fondo de margaritas violetas que en los otros retratos chibi.',
+        alt: 'Busto chibi sonriente de un personaje con pelo naranja, ojos marrón dorado y chaqueta oscura, sobre un fondo floral violeta.',
+      },
+      de: {
+        title: 'Lächelndes Chibi mit orangenem Haar',
+        summary: 'Lächelnde Chibi-Büste einer Figur mit zerzaustem orangem Haar, goldbraunen Augen und dunkler Jacke mit orangem Kragen.',
+        description:
+          'Dieses Chibi zeigt eine lächelnde Figur mit zerzaustem orangem Haar, goldbraunen Augen und einer dunklen Jacke mit dickem orangem Kragen. Ich habe denselben violetten Gänseblümchen-Grund wie bei den anderen Chibi-Porträts behalten.',
+        alt: 'Lächelnde Chibi-Büste einer Figur mit orangem Haar, goldbraunen Augen und dunkler Jacke auf violettem Blumengrund.',
+      },
+    },
+  },
+  {
+    slug: 'chibi-flower',
+    image: 'gallery/chibi-flower.webp',
+    width: 533,
+    height: 300,
+    kind: 'chibi',
+    copy: {
+      en: {
+        title: 'Chibi with a white flower',
+        summary: 'Chibi bust of a character with wavy light-purple hair, teal eyes, a white flower and a white hoodie.',
+        description:
+          'I drew this chibi with wavy light-purple hair, teal eyes, a small white flower and a white hoodie with a bow. Sparkles sit beside the face, on the purple daisy background.',
+        alt: 'Chibi bust of a character with light-purple hair, teal eyes, a white flower and a white hoodie, on a purple floral background.',
+      },
+      fr: {
+        title: 'Chibi à la fleur blanche',
+        summary: 'Buste chibi d’un personnage aux cheveux violet clair ondulés, yeux turquoise, fleur blanche et sweat blanc.',
+        description:
+          'J’ai dessiné ce chibi avec des cheveux violet clair ondulés, des yeux turquoise, une petite fleur blanche et un sweat blanc à nœud. Des étincelles accompagnent le visage, sur le fond de marguerites violettes.',
+        alt: 'Buste chibi d’un personnage aux cheveux violet clair, yeux turquoise, fleur blanche et sweat blanc, sur fond floral violet.',
+      },
+      es: {
+        title: 'Chibi con flor blanca',
+        summary: 'Busto chibi de un personaje con pelo violeta claro ondulado, ojos turquesa, una flor blanca y sudadera blanca.',
+        description:
+          'Dibujé este chibi con pelo violeta claro ondulado, ojos turquesa, una pequeña flor blanca y una sudadera blanca con lazo. Hay destellos junto al rostro, sobre el fondo de margaritas violetas.',
+        alt: 'Busto chibi de un personaje con pelo violeta claro, ojos turquesa, flor blanca y sudadera blanca, sobre un fondo floral violeta.',
+      },
+      de: {
+        title: 'Chibi mit weißer Blume',
+        summary: 'Chibi-Büste einer Figur mit welligem hellviolettem Haar, türkisen Augen, weißer Blume und weißem Hoodie.',
+        description:
+          'Ich habe dieses Chibi mit welligem hellviolettem Haar, türkisen Augen, einer kleinen weißen Blume und einem weißen Hoodie mit Schleife gezeichnet. Neben dem Gesicht sitzen Funken, auf dem violetten Gänseblümchen-Grund.',
+        alt: 'Chibi-Büste einer Figur mit hellviolettem Haar, türkisen Augen, weißer Blume und weißem Hoodie auf violettem Blumengrund.',
+      },
+    },
+  },
+  {
+    slug: 'chibi-keola',
+    image: 'gallery/chibi-keola.webp',
+    width: 533,
+    height: 300,
+    kind: 'chibi',
+    twitch: 'https://www.twitch.tv/keola/about',
+    credit: 'Keola',
+    copy: {
+      en: {
+        title: 'Keola chibi',
+        summary: 'Chibi bust of streamer Keola, with orange hair, animal ears, a cream muzzle and golden eyes.',
+        description:
+          'This chibi is a portrait of streamer Keola. I drew the orange hair, animal ears, cream muzzle, golden eyes and green earring on the purple daisy background.',
+        alt: 'Chibi bust of Keola with orange hair, animal ears, a cream muzzle, golden eyes and a green earring, on a purple floral background.',
+      },
+      fr: {
+        title: 'Chibi de Keola',
+        summary: 'Buste chibi de la streameuse Keola, cheveux orange, oreilles animales, museau crème et yeux dorés.',
+        description:
+          'Ce chibi est un portrait de la streameuse Keola. J’ai dessiné les cheveux orange, les oreilles animales, le museau crème, les yeux dorés et la boucle d’oreille verte sur le fond de marguerites violettes.',
+        alt: 'Buste chibi de Keola aux cheveux orange, oreilles animales, museau crème, yeux dorés et boucle d’oreille verte, sur fond floral violet.',
+      },
+      es: {
+        title: 'Chibi de Keola',
+        summary: 'Busto chibi de la streamer Keola, con pelo naranja, orejas de animal, hocico crema y ojos dorados.',
+        description:
+          'Este chibi es un retrato de la streamer Keola. Dibujé el pelo naranja, las orejas de animal, el hocico crema, los ojos dorados y el pendiente verde sobre el fondo de margaritas violetas.',
+        alt: 'Busto chibi de Keola con pelo naranja, orejas de animal, hocico crema, ojos dorados y pendiente verde, sobre un fondo floral violeta.',
+      },
+      de: {
+        title: 'Chibi von Keola',
+        summary: 'Chibi-Büste der Streamerin Keola, mit orangem Haar, Tierohren, cremefarbener Schnauze und goldenen Augen.',
+        description:
+          'Dieses Chibi ist ein Porträt der Streamerin Keola. Ich habe das orange Haar, die Tierohren, die cremefarbene Schnauze, die goldenen Augen und den grünen Ohrring auf dem violetten Gänseblümchen-Grund gezeichnet.',
+        alt: 'Chibi-Büste von Keola mit orangem Haar, Tierohren, cremefarbener Schnauze, goldenen Augen und grünem Ohrring auf violettem Blumengrund.',
+      },
+    },
+  },
 ]
 
 export const artworkPaths = artworks.map(
@@ -180,4 +332,11 @@ export function artworkByPath(pagePath: string) {
     ? pagePath.slice('/illustrations/'.length)
     : ''
   return artworkBySlug(slug)
+}
+
+export function artworkKindLabel(
+  kind: Artwork['kind'],
+  labels: { sketch: string; colored: string; chibi: string },
+) {
+  return labels[kind]
 }

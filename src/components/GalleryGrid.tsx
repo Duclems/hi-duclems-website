@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
-import { artworks } from '../artworks'
+import { artworks, artworkKindLabel } from '../artworks'
 import { useI18n } from '../i18n/useI18n'
 import { ImageLightbox } from './ImageLightbox'
 
 const base = import.meta.env.BASE_URL
 
-export function GalleryGrid() {
+type GalleryGridProps = {
+  onArtworkChange?: (slug: string) => void
+}
+
+export function GalleryGrid({ onArtworkChange }: GalleryGridProps) {
   const { lang, t } = useI18n()
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const artwork = artworks[index]
   const copy = artwork.copy[lang]
-  const kindLabel = artwork.kind === 'sketch' ? t.gallery.sketch : t.gallery.colored
+  const kindLabel = artworkKindLabel(artwork.kind, t.gallery)
 
   const go = useCallback((next: number) => {
     setIndex((next + artworks.length) % artworks.length)
@@ -20,6 +24,10 @@ export function GalleryGrid() {
   const close = useCallback(() => {
     setOpen(false)
   }, [])
+
+  useEffect(() => {
+    onArtworkChange?.(artwork.slug)
+  }, [artwork.slug, onArtworkChange])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -71,7 +79,7 @@ export function GalleryGrid() {
         </div>
         <div className="gallery-meta">
           <p className="kicker">{kindLabel}</p>
-          <p className="kicker">{t.gallery.original}</p>
+          <p className="kicker">{artwork.credit ?? t.gallery.original}</p>
         </div>
       </div>
 

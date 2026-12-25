@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { artworkBySlug } from '../artworks'
+import { artworkBySlug, artworkKindLabel } from '../artworks'
 import { ImageLightbox } from '../components/ImageLightbox'
 import { PageBanner } from '../components/PageBanner'
+import { TwitchButton } from '../components/TwitchButton'
 import { links } from '../data'
 import { localizedPath } from '../i18n/locale'
 import { useI18n } from '../i18n/useI18n'
@@ -24,9 +25,7 @@ export function ArtworkPage() {
     <section className="page">
       <PageBanner />
       <div className="page-hero">
-        <p className="kicker">
-          {artwork.kind === 'sketch' ? t.gallery.sketch : t.gallery.colored}
-        </p>
+        <p className="kicker">{artworkKindLabel(artwork.kind, t.gallery)}</p>
         <h1>{copy.title}</h1>
         <p>{copy.summary}</p>
       </div>
@@ -53,6 +52,9 @@ export function ArtworkPage() {
             <Link className="cta cta-dark" to={localizedPath(lang, '/illustrations')}>
               {t.gallery.back}
             </Link>
+            {artwork.twitch ? (
+              <TwitchButton href={artwork.twitch} label={t.development.open} />
+            ) : null}
             <a className="text-link" href={links.vgen} target="_blank" rel="noreferrer">
               {t.illustrations.openVgen}
             </a>

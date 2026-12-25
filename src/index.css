@@ -573,7 +573,7 @@ p {
 .page-banner {
   position: relative;
   width: 100%;
-  height: clamp(104px, 10.4167vw, 200px);
+  height: clamp(90px, 9.0104vw, 173px);
   overflow: hidden;
   background: #8a7cc4;
 }
@@ -955,7 +955,7 @@ p {
   }
 
   .page-banner {
-    height: 104px;
+    height: 90px;
   }
 
   .page-hero {
